@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>BPMN Exporter - Folder Selection</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+            background-color: #e8f5e9;
+            color: #333;
+        }
+
+        h1 {
+            color: #1b5e20;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 25px;
+        }
+
+        button {
+            background-color: #2e7d32;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        #status {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #fff;
+            border: 1px solid #a5d6a7;
+            color: #333;
+            text-align: left;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .message-success {
+            color: #28a745;
+        }
+
+        .message-error {
+            color: #dc3545;
+        }
+
+        .message-info {
+            color: #007bff;
+        }
+
+        .message-warning {
+            color: #ffc107;
+        }
+    </style>
+    <script src="lib/bpmn-viewer.development.js"></script>
+</head>
+
+<body>
+    <h1>BPMN to SVG Exporter</h1>
+    <p>This tab is responsible for selecting the folder and processing your BPMN files.</p>
+    <button id="selectFolderButton">Select Folder & Start Conversion</button>
+    <div id="status"></div>
+
+    <div id="bpmnJsHiddenContainer"
+        style="width: 1px; height: 1px; overflow: hidden; position: absolute; left: -9999px; top: -9999px;"></div>
+
+    <script src="file_selector.js"></script>
+</body>
+
+</html>
