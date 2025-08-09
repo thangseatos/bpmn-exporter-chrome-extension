@@ -1,14 +1,14 @@
 {
     "manifest_version": 3,
-    "name": "BPMN to PNG Exporter",
-    "version": "1.0",
-    "description": "Exports BPMN diagrams to SVG files by processing a folder.",
+    "name": "BPMN to PNG/SVG Exporter",
+    "version": "1.1",
+    "description": "Exports BPMN diagrams to PNG (and optionally SVG) by processing a folder.",
     "permissions": [
         "storage",
         "downloads"
     ],
     "action": {
-        "default_title": "Open BPMN to PNG Converter"
+        "default_title": "Open BPMN Exporter"
     },
     "background": {
         "service_worker": "background.js"
@@ -16,7 +16,8 @@
     "web_accessible_resources": [
         {
             "resources": [
-                "lib/bpmn-viewer.development.js"
+                "lib/bpmn-viewer.development.js",
+                "js/*.js"
             ],
             "matches": [
                 "<all_urls>"

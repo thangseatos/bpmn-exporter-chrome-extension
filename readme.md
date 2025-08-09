@@ -1,45 +1,63 @@
-Here’s a complete `README.md` for your **BPMN to PNG Exporter** Chrome Extension project:
+Here’s the **full updated README.md** reflecting the PNG **or** SVG export option and the new `/pngs` and `/svgs` folder structure.
 
 ---
 
-# BPMN to PNG Exporter
+# BPMN to PNG/SVG Exporter
 
-A **Chrome Extension** that allows you to select a local folder containing `.bpmn` files, automatically process them using [bpmn-js](https://github.com/bpmn-io/bpmn-js), and export each diagram as an **optimized PNG image** into an `/images` subfolder.
+A **Chrome Extension** that lets you select a local folder containing `.bpmn` files and export them as either **PNG** or **SVG** diagrams using [bpmn-js](https://github.com/bpmn-io/bpmn-js).
+The exported files are saved in a dedicated `/pngs` or `/svgs` subfolder inside your selected folder.
+
+---
 
 ## ✨ Features
 
-* 🗂 **Folder-based processing** – Pick a folder and automatically scan all `.bpmn` files.
-* 📄 **BPMN rendering** – Uses `bpmn-js` to accurately render diagrams.
-* 🖼 **Export to PNG** – Converts BPMN diagrams into high-quality PNG images.
-* 📂 **Organized output** – Saves exports into an `/images` subfolder inside the selected folder.
-* 📜 **Live status log** – Shows detailed progress, success, and error messages.
-* 🔄 **Automatic cleanup** – Resets state after each run for a smooth workflow.
-* ❗ **Error handling** – Detects malformed BPMN files, permission issues, and empty diagrams.
+* 🗂 **Folder-based batch export** – Select a folder and automatically process all `.bpmn` files inside it.
+* 🎨 **Accurate rendering** – Uses `bpmn-js` to correctly render diagrams.
+* 📤 **Export format choice** – Choose between **PNG** or **SVG** before starting.
+* 📂 **Organized output** –
+
+  * PNG exports go into `/pngs`
+  * SVG exports go into `/svgs`
+* 📜 **Live status updates** – See conversion progress, success, and error logs as it runs.
+* 🛡 **Robust error handling** – Detects malformed BPMN files, empty files, permission issues, and export failures.
+
+---
 
 ## 📁 Project Structure
 
 ```
 .
-├── background.js           # Handles extension icon clicks, tab management, and messaging
-├── file_selector.html      # UI for folder selection and conversion status display
-├── file_selector.js        # Core logic for BPMN processing and PNG exporting
-├── manifest.json           # Chrome Extension manifest (v3)
+├── manifest.json                 # Chrome Extension manifest
+├── background.js                 # Handles icon click, tab management, and messaging
+├── file_selector.html             # UI for format selection, folder picking, and status log
+├── js/
+│   ├── main.js                    # Core processing logic
+│   ├── fs.js                      # File system access utilities
+│   ├── render.js                  # BPMN rendering + PNG/SVG conversion
+│   ├── status.js                  # Status log display
+│   └── messaging.js               # Communication with background.js
 └── lib/
-    └── bpmn-viewer.development.js  # BPMN viewer library
+    └── bpmn-viewer.development.js # BPMN rendering library
 ```
+
+---
 
 ## 🚀 How It Works
 
-1. **Click the extension icon** in Chrome.
-2. **A new tab** opens with the folder selection UI.
-3. **Select a folder** containing `.bpmn` files.
+1. Click the **extension icon** in Chrome.
+2. A new tab opens showing:
+
+   * Radio buttons to select **PNG** or **SVG** output format.
+   * A button to choose your source folder.
+3. Click **Select Folder & Start Conversion**.
 4. The extension:
 
-   * Creates/opens `/images` inside the selected folder.
-   * Renders each BPMN file with `bpmn-js`.
-   * Exports the diagram as a PNG with margins and white background.
-   * Saves PNGs into `/images`.
-5. **View progress** in the status log, with counts of successes and failures.
+   * Creates `/pngs` or `/svgs` inside your chosen folder.
+   * Renders each `.bpmn` file.
+   * Saves each export in the appropriate subfolder.
+5. Progress and results are shown in the **status log**.
+
+---
 
 ## 🛠 Installation (Developer Mode)
 
@@ -49,26 +67,56 @@ A **Chrome Extension** that allows you to select a local folder containing `.bpm
    ```
    chrome://extensions
    ```
-3. Enable **Developer Mode** (top-right corner).
+3. Enable **Developer mode** (top-right corner).
 4. Click **Load unpacked** and select the project folder.
-5. The extension icon should now appear in the toolbar.
+5. The extension icon should now appear in your toolbar.
+
+---
 
 ## 🔑 Permissions
 
-The extension requests:
+* `"storage"` – for internal extension state management.
+* `"downloads"` – for saving output files to the selected folder.
 
-* `"storage"` – for internal state handling.
-* `"downloads"` – for writing PNG files to your chosen folder.
+---
 
-## ⚠️ Limitations
+## ⚠️ Requirements & Limitations
 
 * Requires **Chrome 86+** (File System Access API support).
-* Cannot run in **Incognito Mode** unless explicitly allowed in extension settings.
-* Folder access permissions are **temporary**; you'll need to reselect the folder each session.
+* Folder access is temporary; you must reselect it each time.
+* Only runs in Chrome or other Chromium-based browsers that support the File System Access API.
 
-## 📸 Screenshots
+---
 
-*(You can add screenshots here showing the folder selection screen and status log.)*
+## 📸 Example Output Structure
+
+If you choose **PNG** export:
+
+```
+Selected Folder/
+├── process1.bpmn
+├── process2.bpmn
+├── process3.bpmn
+└── pngs/
+    ├── process1.png
+    ├── process2.png
+    └── process3.png
+```
+
+If you choose **SVG** export:
+
+```
+Selected Folder/
+├── process1.bpmn
+├── process2.bpmn
+├── process3.bpmn
+└── svgs/
+    ├── process1.svg
+    ├── process2.svg
+    └── process3.svg
+```
+
+---
 
 ## 📄 License
 
@@ -76,4 +124,4 @@ This project is licensed under the MIT License.
 
 ---
 
-If you want, I can also prepare a **diagram** showing the extension's workflow from **icon click → folder selection → processing → PNG export** so your README is more visually engaging. That would make it easier for others to understand the logic flow at a glance.
+Do you want me to also add a **“Hybrid mode”** in the README where the extension can export both PNG and SVG in one run, saving to both `/pngs` and `/svgs`? That might be a good optional feature to document.

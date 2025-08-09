@@ -3,13 +3,13 @@
 
 <head>
     <title>BPMN Exporter - Folder Selection</title>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <style>
         body {
             font-family: Arial, sans-serif;
             padding: 20px;
             text-align: center;
-            background-color: #e8f5e9;
+            background: #e8f5e9;
             color: #333;
         }
 
@@ -19,29 +19,37 @@
         }
 
         p {
-            margin-bottom: 25px;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            margin: 10px 0 20px;
+        }
+
+        label {
+            user-select: none;
         }
 
         button {
-            background-color: #2e7d32;
-            color: white;
+            background: #2e7d32;
+            color: #fff;
             padding: 12px 25px;
-            border: none;
+            border: 0;
             border-radius: 7px;
             cursor: pointer;
             font-size: 18px;
-            transition: background-color 0.3s ease;
+            transition: background-color .3s;
         }
 
         button:hover {
-            background-color: #1b5e20;
+            background: #1b5e20;
         }
 
         #status {
             margin-top: 30px;
             padding: 15px;
             border-radius: 8px;
-            background-color: #fff;
+            background: #fff;
             border: 1px solid #a5d6a7;
             color: #333;
             text-align: left;
@@ -66,19 +74,35 @@
             color: #ffc107;
         }
     </style>
+    <!-- Provides global BpmnJS -->
     <script src="lib/bpmn-viewer.development.js"></script>
 </head>
 
 <body>
-    <h1>BPMN to PNG Exporter</h1>
-    <p>This tab is responsible for selecting the folder and processing your BPMN files.</p>
+    <h1>BPMN to PNG/SVG Exporter</h1>
+    <p>Select a folder; exports will be written into /pngs or /svgs inside it.</p>
+
+    <div class="options">
+        <strong>Export format:</strong><br>
+        <label>
+            <input type="radio" name="exportFormat" value="png" checked>
+            PNG
+        </label>
+        <label style="margin-left: 15px;">
+            <input type="radio" name="exportFormat" value="svg">
+            SVG
+        </label>
+    </div>
+
     <button id="selectFolderButton">Select Folder & Start Conversion</button>
     <div id="status"></div>
 
+    <!-- Hidden container for BpmnJS measurements -->
     <div id="bpmnJsHiddenContainer"
-        style="width: 1px; height: 1px; overflow: hidden; position: absolute; left: -9999px; top: -9999px;"></div>
+        style="width:1px;height:1px;overflow:hidden;position:absolute;left:-9999px;top:-9999px;"></div>
 
-    <script src="file_selector.js"></script>
+    <!-- Load the modular app -->
+    <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
